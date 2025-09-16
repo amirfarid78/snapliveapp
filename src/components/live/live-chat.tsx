@@ -23,15 +23,19 @@ export default function LiveChat({ comments, onAddComment, streamer }: LiveChatP
   const [showGifts, setShowGifts] = useState(false);
   const [giftAnimationTrigger, setGiftAnimationTrigger] = useState(0);
 
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const scrollViewportRef = useRef<HTMLDivElement>(null);
 
   const currentUser = users[1]; // Mock current user
 
   useEffect(() => {
-    //TODO: Fix this
-    // if (scrollAreaRef.current) {
-    //   scrollAreaRef.current.scrollTo({ top: scrollAreaRef.current.scrollHeight, behavior: 'smooth' });
-    // }
+    const viewport = scrollViewportRef.current;
+    if (viewport) {
+      // Find the direct child of the viewport, which is the scrollable container
+      const scrollContainer = viewport.firstChild as HTMLDivElement;
+      if (scrollContainer) {
+        viewport.scrollTo({ top: scrollContainer.scrollHeight, behavior: 'smooth' });
+      }
+    }
   }, [comments]);
 
   const handleSendMessage = (e: React.FormEvent) => {
@@ -55,7 +59,7 @@ export default function LiveChat({ comments, onAddComment, streamer }: LiveChatP
   return (
     <div className="relative flex h-full max-h-[50vh] flex-col justify-end text-white">
       <GiftAnimationOverlay trigger={giftAnimationTrigger} />
-      <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
+      <ScrollArea className="flex-1 p-4" viewportRef={scrollViewportRef}>
         <div className="flex flex-col-reverse gap-3">
           <AnimatePresence initial={false}>
             {comments.slice().reverse().map((comment) => (
