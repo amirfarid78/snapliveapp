@@ -1,6 +1,6 @@
 # QuikVid - A Short Video Social App
 
-This is a Next.js application for QuikVid, a short-form video sharing social media platform, built with Firebase Studio.
+This is a Next.js application for QuikVid, a short-form video sharing social media platform.
 
 ## Features
 
