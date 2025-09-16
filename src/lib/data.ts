@@ -24,6 +24,28 @@ export type Video = {
   hashtags: string[];
 };
 
+export type LiveGift = {
+  name: string;
+  cost: number;
+  imageUrl: string;
+  imageHint: string;
+};
+
+export type LiveComment = {
+  id: string;
+  user: User;
+  text: string;
+  isGift: boolean;
+  gift?: LiveGift;
+};
+
+export type LiveStream = {
+  id: string;
+  user: User;
+  video: Video;
+  comments: LiveComment[];
+};
+
 export const users: User[] = [
   {
     id: '1',
@@ -118,3 +140,27 @@ export const profileVideos = [
     getImage('video-2'),
     getImage('video-3'),
 ]
+
+export const liveGifts: LiveGift[] = [
+  { name: 'Heart', cost: 1, imageUrl: 'https://picsum.photos/seed/gift1/40/40', imageHint: 'heart icon' },
+  { name: 'Diamond', cost: 5, imageUrl: 'https://picsum.photos/seed/gift2/40/40', imageHint: 'diamond icon' },
+  { name: 'Rocket', cost: 10, imageUrl: 'https://picsum.photos/seed/gift3/40/40', imageHint: 'rocket icon' },
+  { name: 'Crown', cost: 50, imageUrl: 'https://picsum.photos/seed/gift4/40/40', imageHint: 'crown icon' },
+  { name: 'Fire', cost: 100, imageUrl: 'https://picsum.photos/seed/gift5/40/40', imageHint: 'fire icon' },
+  { name: 'Star', cost: 200, imageUrl: 'https://picsum.photos/seed/gift6/40/40', imageHint: 'star icon' },
+  { name: 'Trophy', cost: 500, imageUrl: 'https://picsum.photos/seed/gift7/40/40', imageHint: 'trophy icon' },
+  { name: 'Whale', cost: 1000, imageUrl: 'https://picsum.photos/seed/gift8/40/40', imageHint: 'whale icon' },
+];
+
+export const liveStreams: LiveStream[] = [
+  {
+    id: '1',
+    user: users[0],
+    video: videos[0],
+    comments: [
+      { id: '1', user: users[1], text: 'This is so cool! 🔥', isGift: false },
+      { id: '2', user: users[2], text: 'Wow, amazing stuff!', isGift: false },
+      { id: '3', user: users[1], text: 'sent a Rocket!', isGift: true, gift: liveGifts[2] },
+    ]
+  }
+];

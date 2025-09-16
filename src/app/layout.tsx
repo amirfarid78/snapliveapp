@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
+import { BottomNav } from '@/components/bottom-nav';
 
 export const metadata: Metadata = {
   title: 'QuikVid',
@@ -24,7 +25,10 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased min-h-screen bg-background')}>
-        {children}
+        <div className="flex min-h-screen flex-col">
+          <main className="flex-1 pb-16">{children}</main>
+          <BottomNav />
+        </div>
         <Toaster />
       </body>
     </html>

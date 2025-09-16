@@ -84,6 +84,54 @@
       "description": "Video thumbnail for profile grid",
       "imageUrl": "https://picsum.photos/seed/pvideo6/300/400",
       "imageHint": "coffee art"
+    },
+    {
+      "id": "gift-1",
+      "description": "A heart gift",
+      "imageUrl": "https://picsum.photos/seed/gift1/40/40",
+      "imageHint": "heart icon"
+    },
+    {
+      "id": "gift-2",
+      "description": "A diamond gift",
+      "imageUrl": "https://picsum.photos/seed/gift2/40/40",
+      "imageHint": "diamond icon"
+    },
+    {
+      "id": "gift-3",
+      "description": "A rocket gift",
+      "imageUrl": "https://picsum.photos/seed/gift3/40/40",
+      "imageHint": "rocket icon"
+    },
+    {
+      "id": "gift-4",
+      "description": "A crown gift",
+      "imageUrl": "https://picsum.photos/seed/gift4/40/40",
+      "imageHint": "crown icon"
+    },
+    {
+      "id": "gift-5",
+      "description": "A fire gift",
+      "imageUrl": "https://picsum.photos/seed/gift5/40/40",
+      "imageHint": "fire icon"
+    },
+    {
+      "id": "gift-6",
+      "description": "A star gift",
+      "imageUrl": "https://picsum.photos/seed/gift6/40/40",
+      "imageHint": "star icon"
+    },
+    {
+      "id": "gift-7",
+      "description": "A trophy gift",
+      "imageUrl": "https://picsum.photos/seed/gift7/40/40",
+      "imageHint": "trophy icon"
+    },
+    {
+      "id": "gift-8",
+      "description": "A whale gift",
+      "imageUrl": "https://picsum.photos/seed/gift8/40/40",
+      "imageHint": "whale icon"
     }
   ]
 }
