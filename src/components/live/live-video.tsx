@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import type { Video, User } from '@/lib/data';
 import { useState, useEffect } from 'react';
+import { Badge } from '../ui/badge';
 
 export default function LiveVideo({ video, user }: { video: Video, user: User }) {
     const [viewerCount, setViewerCount] = useState(0);
@@ -14,6 +15,11 @@ export default function LiveVideo({ video, user }: { video: Video, user: User })
     useEffect(() => {
         setViewerCount(Math.floor(Math.random() * 5000) + 1000);
     }, [])
+
+    const formatCount = (num: number) => {
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+        return num.toString();
+    };
 
   return (
     <div className="absolute inset-0 bg-black">
@@ -29,24 +35,25 @@ export default function LiveVideo({ video, user }: { video: Video, user: User })
 
       
       <div className="absolute top-4 left-4 right-4 flex items-start justify-between text-white">
-        <div className="flex items-center gap-2 p-2 rounded-full bg-black/30 backdrop-blur-sm">
+        <div className="flex items-center gap-2 p-1.5 rounded-full bg-black/30 backdrop-blur-sm">
           <Link href="/profile" className="flex items-center gap-2">
-            <Avatar className="h-10 w-10 border-2 border-primary">
+            <Avatar className="h-9 w-9 border-2 border-primary">
               <AvatarImage src={user.avatar.imageUrl} alt={user.handle} />
               <AvatarFallback>{user.handle.substring(1, 2)}</AvatarFallback>
             </Avatar>
             <div>
               <h3 className="font-bold text-sm">{user.handle}</h3>
-              <p className="text-xs text-white/80">Live Now</p>
+              <p className="text-xs text-white/80">{formatCount(user.followers)} followers</p>
             </div>
           </Link>
-          <Button size="sm" className="ml-4 bg-primary h-8 rounded-full">Follow</Button>
+          <Button size="sm" className="ml-2 bg-primary h-8 rounded-full">Follow</Button>
         </div>
         
         <div className="flex items-center gap-2">
+           <Badge variant="destructive" className="animate-pulse">LIVE</Badge>
           <div className="flex items-center gap-2 p-2 rounded-full bg-black/30 backdrop-blur-sm text-sm font-semibold">
             <Users className="h-4 w-4 text-white/80" />
-            <span>{viewerCount}</span>
+            <span>{formatCount(viewerCount)}</span>
           </div>
           <Link href="/" passHref>
              <Button size="icon" className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm">
