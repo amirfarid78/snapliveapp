@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Grid3x3, Heart, Lock, UserPlus } from 'lucide-react';
+import { Grid3x3, Heart, Lock, UserPlus, Settings } from 'lucide-react';
 
 import { users, profileVideos } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,12 @@ export default function ProfilePage() {
 
   return (
     <div className="container mx-auto max-w-2xl p-4">
-      <header className="flex flex-col items-center">
+      <header className="relative flex flex-col items-center">
+        <Link href="/settings" className="absolute top-0 right-0">
+          <Button variant="ghost" size="icon">
+            <Settings className="h-5 w-5" />
+          </Button>
+        </Link>
         <Avatar className="h-24 w-24 border-4 border-background">
           <AvatarImage src={user.avatar.imageUrl} alt={user.handle} data-ai-hint={user.avatar.imageHint} />
           <AvatarFallback>{user.handle.substring(1, 3)}</AvatarFallback>

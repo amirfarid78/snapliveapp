@@ -10,7 +10,7 @@ const navItems = [
   { href: '/', icon: Home, label: 'Home' },
   { href: '/live/1', icon: Compass, label: 'Discover' },
   { href: '/upload', icon: PlusSquare, label: 'Upload', isUpload: true },
-  { href: '#', icon: MessageSquare, label: 'Inbox' },
+  { href: '/inbox', icon: MessageSquare, label: 'Inbox' },
   { href: '/profile', icon: User, label: 'Profile' },
 ];
 
@@ -22,17 +22,7 @@ export function BottomNav() {
       <div className="mx-auto flex h-full max-w-md items-center justify-around">
         {navItems.map((item) => {
           const isActive = item.href !== '#' && pathname === item.href;
-          const Icon = item.href === '/upload' ? 'div' : item.icon;
           
-          if (item.label === 'Inbox') {
-             return (
-                 <div key={item.label} className="flex flex-col items-center justify-center text-muted-foreground/50 cursor-not-allowed">
-                     <item.icon className="h-6 w-6" />
-                     <span className="text-xs">{item.label}</span>
-                 </div>
-             )
-          }
-
           if (item.isUpload) {
             return (
               <Link
