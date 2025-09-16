@@ -1,3 +1,89 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "Profile picture for user 1",
+      "imageUrl": "https://picsum.photos/seed/user1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-2",
+      "description": "Profile picture for user 2",
+      "imageUrl": "https://picsum.photos/seed/user2/100/100",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "user-3",
+      "description": "Profile picture for user 3",
+      "imageUrl": "https://picsum.photos/seed/user3/100/100",
+      "imageHint": "man travel"
+    },
+    {
+      "id": "video-1",
+      "description": "Video thumbnail 1",
+      "imageUrl": "https://picsum.photos/seed/video1/540/960",
+      "imageHint": "city night"
+    },
+    {
+      "id": "video-2",
+      "description": "Video thumbnail 2",
+      "imageUrl": "https://picsum.photos/seed/video2/540/960",
+      "imageHint": "nature landscape"
+    },
+    {
+      "id": "video-3",
+      "description": "Video thumbnail 3",
+      "imageUrl": "https://picsum.photos/seed/video3/540/960",
+      "imageHint": "cooking food"
+    },
+    {
+      "id": "video-4",
+      "description": "Video thumbnail 4",
+      "imageUrl": "https://picsum.photos/seed/video4/540/960",
+      "imageHint": "dancing person"
+    },
+    {
+      "id": "video-5",
+      "description": "Video thumbnail 5",
+      "imageUrl": "https://picsum.photos/seed/video5/540/960",
+      "imageHint": "cute cat"
+    },
+    {
+      "id": "video-6",
+      "description": "Video thumbnail for profile grid",
+      "imageUrl": "https://picsum.photos/seed/pvideo1/300/400",
+      "imageHint": "skateboarding trick"
+    },
+    {
+      "id": "video-7",
+      "description": "Video thumbnail for profile grid",
+      "imageUrl": "https://picsum.photos/seed/pvideo2/300/400",
+      "imageHint": "mountain hike"
+    },
+    {
+      "id": "video-8",
+      "description": "Video thumbnail for profile grid",
+      "imageUrl": "https://picsum.photos/seed/pvideo3/300/400",
+      "imageHint": "beach sunset"
+    },
+    {
+      "id": "video-9",
+      "description": "Video thumbnail for profile grid",
+      "imageUrl": "https://picsum.photos/seed/pvideo4/300/400",
+      "imageHint": "painting process"
+    },
+    {
+      "id": "video-10",
+      "description": "Video thumbnail for profile grid",
+      "imageUrl": "https://picsum.photos/seed/pvideo5/300/400",
+      "imageHint": "dog playing"
+    },
+    {
+      "id": "video-11",
+      "description": "Video thumbnail for profile grid",
+      "imageUrl": "https://picsum.photos/seed/pvideo6/300/400",
+      "imageHint": "coffee art"
+    }
+  ]
 }
