@@ -14,31 +14,14 @@ interface PKBattleProps {
 }
 
 export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps) {
+    // In a real app, these scores would come from a real-time backend
     const score1 = 55;
     const score2 = 45;
 
     return (
         <div className="h-full w-full flex flex-col bg-black">
             <div className="absolute top-0 left-0 right-0 px-4 z-10 pt-4">
-                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg">
-                    <motion.div 
-                        className="bg-gradient-to-r from-red-500 via-pink-500 to-rose-400 h-full flex items-center justify-start pl-3"
-                        initial={{ width: '50%' }}
-                        animate={{ width: `${score1}%` }}
-                        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-                    >
-                        <span className="text-white font-bold text-xs drop-shadow-md">{score1}%</span>
-                    </motion.div>
-                    <motion.div 
-                        className="bg-gradient-to-l from-blue-500 via-cyan-500 to-teal-400 h-full flex items-center justify-end pr-3"
-                        initial={{ width: '50%' }}
-                        animate={{ width: `${score2}%` }}
-                        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-                    >
-                         <span className="text-white font-bold text-xs drop-shadow-md">{score2}%</span>
-                    </motion.div>
-                </div>
-                 <div className="relative flex justify-between items-center mt-2 text-white">
+                 <div className="relative flex justify-between items-center mb-2 text-white">
                     <Link href="/profile" className="flex items-center gap-2">
                         <Avatar className="h-9 w-9 border-2 border-red-500">
                           <AvatarImage src={streamer1.avatar.imageUrl} alt={streamer1.handle} />
@@ -54,8 +37,26 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
                         </Avatar>
                     </Link>
                 </div>
+                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg">
+                    <motion.div 
+                        className="bg-gradient-to-r from-red-500 via-pink-500 to-rose-400 h-full flex items-center justify-start pl-3"
+                        initial={{ width: '50%' }}
+                        animate={{ width: `${score1}%` }}
+                        transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+                    >
+                        <span className="text-white font-bold text-xs drop-shadow-md">{score1}%</span>
+                    </motion.div>
+                    <motion.div 
+                        className="bg-gradient-to-l from-blue-500 via-cyan-500 to-teal-400 h-full flex items-center justify-end pr-3"
+                        initial={{ width: '50%' }}
+                        animate={{ width: `${score2}%` }}
+                        transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+                    >
+                         <span className="text-white font-bold text-xs drop-shadow-md">{score2}%</span>
+                    </motion.div>
+                </div>
             </div>
-            <div className="flex-1 flex pt-[90px]">
+            <div className="flex-1 flex">
                 <div className="w-1/2 h-full relative">
                     <LiveVideo user={streamer1} video={video1} isPK />
                 </div>
