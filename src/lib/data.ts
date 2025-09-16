@@ -21,6 +21,7 @@ export type Video = {
   comments: number;
   shares: number;
   videoThumbnail: ImagePlaceholder;
+  videoUrl: string;
   hashtags: string[];
 };
 
@@ -76,6 +77,8 @@ export const users: User[] = [
   },
 ];
 
+const placeholderVideoUrl = "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+
 export const videos: Video[] = [
   {
     id: '1',
@@ -85,6 +88,7 @@ export const videos: Video[] = [
     comments: 842,
     shares: 2500,
     videoThumbnail: getImage('video-1'),
+    videoUrl: placeholderVideoUrl,
     hashtags: ['css', 'webdev', 'coding'],
   },
   {
@@ -95,6 +99,7 @@ export const videos: Video[] = [
     comments: 1200,
     shares: 5000,
     videoThumbnail: getImage('video-2'),
+    videoUrl: placeholderVideoUrl,
     hashtags: ['nature', 'travel', 'sunrise'],
   },
   {
@@ -105,6 +110,7 @@ export const videos: Video[] = [
     comments: 3500,
     shares: 12000,
     videoThumbnail: getImage('video-3'),
+    videoUrl: placeholderVideoUrl,
     hashtags: ['food', 'cheese', 'pizza', 'foodlover'],
   },
   {
@@ -115,6 +121,7 @@ export const videos: Video[] = [
     comments: 630,
     shares: 1800,
     videoThumbnail: getImage('video-4'),
+    videoUrl: placeholderVideoUrl,
     hashtags: ['dance', 'hiphop', 'choreography'],
   },
   {
@@ -125,6 +132,7 @@ export const videos: Video[] = [
     comments: 5400,
     shares: 22000,
     videoThumbnail: getImage('video-5'),
+    videoUrl: placeholderVideoUrl,
     hashtags: ['cat', 'cute', 'petsoftiktok'],
   },
 ];
