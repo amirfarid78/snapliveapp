@@ -20,24 +20,8 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
 
     return (
         <div className="h-full w-full flex flex-col bg-black">
-            <div className="absolute top-0 left-0 right-0 px-4 z-10 pt-4">
-                 <div className="relative flex justify-between items-center mb-2 text-white">
-                    <Link href="/profile" className="flex items-center gap-2">
-                        <Avatar className="h-9 w-9 border-2 border-red-500">
-                          <AvatarImage src={streamer1.avatar.imageUrl} alt={streamer1.handle} />
-                          <AvatarFallback>{streamer1.handle.substring(1, 2)}</AvatarFallback>
-                        </Avatar>
-                        <h3 className="font-bold text-sm">{streamer1.handle}</h3>
-                    </Link>
-                    <Link href="/profile" className="flex items-center gap-2">
-                        <h3 className="font-bold text-sm">{streamer2.handle}</h3>
-                        <Avatar className="h-9 w-9 border-2 border-blue-500">
-                          <AvatarImage src={streamer2.avatar.imageUrl} alt={streamer2.handle} />
-                          <AvatarFallback>{streamer2.handle.substring(1, 2)}</AvatarFallback>
-                        </Avatar>
-                    </Link>
-                </div>
-                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg">
+            <div className="absolute top-0 left-0 right-0 z-10 p-4">
+                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg mb-2">
                     <motion.div 
                         className="bg-gradient-to-r from-red-500 via-pink-500 to-rose-400 h-full flex items-center justify-start pl-3"
                         initial={{ width: '50%' }}
@@ -55,8 +39,24 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
                          <span className="text-white font-bold text-xs drop-shadow-md">{score2}%</span>
                     </motion.div>
                 </div>
+                 <div className="relative flex justify-between items-center text-white">
+                    <Link href="/profile" className="flex items-center gap-2">
+                        <Avatar className="h-9 w-9 border-2 border-red-500">
+                          <AvatarImage src={streamer1.avatar.imageUrl} alt={streamer1.handle} />
+                          <AvatarFallback>{streamer1.handle.substring(1, 2)}</AvatarFallback>
+                        </Avatar>
+                        <h3 className="font-bold text-sm">{streamer1.handle}</h3>
+                    </Link>
+                    <Link href="/profile" className="flex items-center gap-2">
+                        <h3 className="font-bold text-sm">{streamer2.handle}</h3>
+                        <Avatar className="h-9 w-9 border-2 border-blue-500">
+                          <AvatarImage src={streamer2.avatar.imageUrl} alt={streamer2.handle} />
+                          <AvatarFallback>{streamer2.handle.substring(1, 2)}</AvatarFallback>
+                        </Avatar>
+                    </Link>
+                </div>
             </div>
-            <div className="flex-1 flex">
+            <div className="flex-1 flex pt-[90px]">
                 <div className="w-1/2 h-full relative">
                     <LiveVideo user={streamer1} video={video1} isPK />
                 </div>
