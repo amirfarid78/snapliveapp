@@ -19,8 +19,8 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
 
     return (
         <div className="h-full w-full flex flex-col bg-black">
-            <div className="absolute top-0 left-0 right-0 px-4 z-10">
-                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg mt-4">
+            <div className="absolute top-0 left-0 right-0 px-4 z-10 pt-4">
+                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg">
                     <motion.div 
                         className="bg-gradient-to-r from-red-500 via-pink-500 to-rose-400 h-full flex items-center justify-start pl-3"
                         initial={{ width: '50%' }}

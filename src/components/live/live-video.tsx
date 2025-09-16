@@ -52,17 +52,19 @@ export default function LiveVideo({ video, user, isPK = false }: { video: Video,
             </div>
         )}
         
-        <div className={cn("flex items-center gap-2 ml-auto", isPK ? 'absolute top-0 right-0' : '')}>
+        <div className={cn("flex items-center gap-2 ml-auto", isPK ? 'absolute top-0 right-0 p-2' : '')}>
            <Badge variant="destructive" className="animate-pulse">LIVE</Badge>
           <div className="flex items-center gap-2 p-2 rounded-full bg-black/30 backdrop-blur-sm text-sm font-semibold">
             <Users className="h-4 w-4 text-white/80" />
             <span>{formatCount(viewerCount)}</span>
           </div>
-          <Link href="/" passHref>
-             <Button size="icon" className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm">
-                <X className="h-5 w-5" />
-             </Button>
-          </Link>
+          {!isPK && (
+            <Link href="/" passHref>
+                <Button size="icon" className="rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm">
+                    <X className="h-5 w-5" />
+                </Button>
+            </Link>
+          )}
         </div>
       </div>
     </div>
