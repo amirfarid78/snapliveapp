@@ -1,6 +1,7 @@
 import { VideoCard } from '@/components/video-card';
 import { videos } from '@/lib/data';
 import Link from 'next/link';
+import { Camera } from 'lucide-react';
 
 export default function FeedPage() {
   return (
@@ -15,6 +16,11 @@ export default function FeedPage() {
         </Link>
         <span className="text-white">Following</span>
         <span className="text-white font-bold relative after:absolute after:bottom-[-4px] after:left-0 after:h-1 after:w-full after:bg-white">For You</span>
+      </div>
+      <div className="absolute right-4 top-4 z-10">
+        <Link href="/discover">
+            <Camera className="h-6 w-6 text-white" />
+        </Link>
       </div>
       {videos.map((video) => (
         <VideoCard key={video.id} video={video} />
