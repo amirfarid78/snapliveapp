@@ -3,6 +3,8 @@
 import LiveVideo from './live-video';
 import { User, Video } from '@/lib/data';
 import { motion } from 'framer-motion';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Link from 'next/link';
 
 interface PKBattleProps {
     streamer1: User;
@@ -17,7 +19,7 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
 
     return (
         <div className="h-full w-full flex flex-col bg-black">
-            <div className="absolute top-4 left-0 right-0 px-4 z-10">
+            <div className="absolute top-0 left-0 right-0 px-4 z-10 pt-4">
                 <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg">
                     <motion.div 
                         className="bg-gradient-to-r from-red-500 via-pink-500 to-rose-400 h-full flex items-center justify-start pl-3"
@@ -35,6 +37,22 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
                     >
                          <span className="text-white font-bold text-xs drop-shadow-md">{score2}%</span>
                     </motion.div>
+                </div>
+                 <div className="relative flex justify-between items-center mt-2 text-white">
+                    <Link href="/profile" className="flex items-center gap-2">
+                        <Avatar className="h-9 w-9 border-2 border-red-500">
+                          <AvatarImage src={streamer1.avatar.imageUrl} alt={streamer1.handle} />
+                          <AvatarFallback>{streamer1.handle.substring(1, 2)}</AvatarFallback>
+                        </Avatar>
+                        <h3 className="font-bold text-sm">{streamer1.handle}</h3>
+                    </Link>
+                    <Link href="/profile" className="flex items-center gap-2">
+                        <h3 className="font-bold text-sm">{streamer2.handle}</h3>
+                        <Avatar className="h-9 w-9 border-2 border-blue-500">
+                          <AvatarImage src={streamer2.avatar.imageUrl} alt={streamer2.handle} />
+                          <AvatarFallback>{streamer2.handle.substring(1, 2)}</AvatarFallback>
+                        </Avatar>
+                    </Link>
                 </div>
             </div>
             <div className="flex-1 flex">

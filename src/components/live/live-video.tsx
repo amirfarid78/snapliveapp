@@ -36,21 +36,23 @@ export default function LiveVideo({ video, user, isPK = false }: { video: Video,
 
       
       <div className="absolute top-4 left-4 right-4 flex items-start justify-between text-white">
-        <div className="flex items-center gap-2 p-1.5 rounded-full bg-black/30 backdrop-blur-sm">
-          <Link href="/profile" className="flex items-center gap-2">
-            <Avatar className="h-9 w-9 border-2 border-primary">
-              <AvatarImage src={user.avatar.imageUrl} alt={user.handle} />
-              <AvatarFallback>{user.handle.substring(1, 2)}</AvatarFallback>
-            </Avatar>
-            <div>
-              <h3 className="font-bold text-sm">{user.handle}</h3>
-              <p className="text-xs text-white/80">{formatCount(user.followers)} followers</p>
+        {!isPK && (
+            <div className="flex items-center gap-2 p-1.5 rounded-full bg-black/30 backdrop-blur-sm">
+            <Link href="/profile" className="flex items-center gap-2">
+                <Avatar className="h-9 w-9 border-2 border-primary">
+                <AvatarImage src={user.avatar.imageUrl} alt={user.handle} />
+                <AvatarFallback>{user.handle.substring(1, 2)}</AvatarFallback>
+                </Avatar>
+                <div>
+                <h3 className="font-bold text-sm">{user.handle}</h3>
+                <p className="text-xs text-white/80">{formatCount(user.followers)} followers</p>
+                </div>
+            </Link>
+            <Button size="sm" className="ml-2 bg-primary h-8 rounded-full">Follow</Button>
             </div>
-          </Link>
-          <Button size="sm" className="ml-2 bg-primary h-8 rounded-full">Follow</Button>
-        </div>
+        )}
         
-        <div className={cn("flex items-center gap-2", isPK && 'hidden')}>
+        <div className={cn("flex items-center gap-2", isPK ? 'absolute top-0 right-0' : 'ml-auto')}>
            <Badge variant="destructive" className="animate-pulse">LIVE</Badge>
           <div className="flex items-center gap-2 p-2 rounded-full bg-black/30 backdrop-blur-sm text-sm font-semibold">
             <Users className="h-4 w-4 text-white/80" />
