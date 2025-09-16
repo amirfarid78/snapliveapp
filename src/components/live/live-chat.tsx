@@ -53,26 +53,27 @@ export default function LiveChat({ comments, onAddComment, streamer }: LiveChatP
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-background/80 backdrop-blur-md border-t border-border">
+    <div className="relative flex h-full max-h-[50vh] flex-col justify-end text-white">
       <GiftAnimationOverlay trigger={giftAnimationTrigger} />
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-        <div className="space-y-4">
-          {comments.map((comment) => (
+        <div className="flex flex-col-reverse gap-3">
+          {comments.slice().reverse().map((comment) => (
             <motion.div
               key={comment.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              layout
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
               className="flex items-start gap-2 text-sm"
             >
-              <Avatar className="h-8 w-8 border-2 border-primary">
+              <Avatar className="h-8 w-8">
                 <AvatarImage src={comment.user.avatar.imageUrl} />
                 <AvatarFallback>{comment.user.handle.substring(1, 2)}</AvatarFallback>
               </Avatar>
-              <div className="flex-1 rounded-lg bg-muted/50 px-3 py-2">
-                <span className="font-bold text-primary">{comment.user.handle}</span>
-                <p className="inline ml-2">
+              <div className="flex-1 rounded-lg bg-black/30 px-3 py-2">
+                <span className="font-bold text-white/80">{comment.user.handle}</span>
+                <p className="inline ml-2 text-white">
                   {comment.isGift && comment.gift ? (
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1 font-semibold text-yellow-300">
                       <Image src={comment.gift.imageUrl} alt={comment.gift.name} width={16} height={16} />
                       {comment.text}
                     </span>
@@ -85,13 +86,13 @@ export default function LiveChat({ comments, onAddComment, streamer }: LiveChatP
           ))}
         </div>
       </ScrollArea>
-      <div className="p-4 border-t border-border">
+      <div className="p-4">
         {showGifts ? (
-          <div className="relative">
+          <div className="relative rounded-xl border border-white/20 bg-black/50 p-4">
             <Button
               variant="ghost"
               size="icon"
-              className="absolute -top-12 right-0 bg-background/80 rounded-full"
+              className="absolute -top-4 -right-2 bg-black/50 rounded-full text-white"
               onClick={() => setShowGifts(false)}
             >
               <X className="h-5 w-5" />
@@ -99,11 +100,11 @@ export default function LiveChat({ comments, onAddComment, streamer }: LiveChatP
             <div className="grid grid-cols-4 gap-4">
               {liveGifts.map((gift) => (
                 <div key={gift.name} className="flex flex-col items-center gap-2 cursor-pointer" onClick={() => handleSendGift(gift)}>
-                  <div className="p-3 bg-muted rounded-lg">
+                  <div className="p-3 bg-white/10 rounded-lg">
                     <Image src={gift.imageUrl} alt={gift.name} width={40} height={40} />
                   </div>
                   <span className="text-xs font-semibold">{gift.name}</span>
-                  <span className="text-xs text-muted-foreground">{gift.cost} coins</span>
+                  <span className="text-xs text-white/70">{gift.cost} coins</span>
                 </div>
               ))}
             </div>
@@ -115,16 +116,16 @@ export default function LiveChat({ comments, onAddComment, streamer }: LiveChatP
               placeholder="Add a comment..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="flex-1 bg-muted/50 border-none"
+              className="flex-1 bg-black/50 border-white/20 text-white placeholder:text-white/50"
             />
-            <Button type="submit" size="icon" className="rounded-full">
+            <Button type="submit" size="icon" className="rounded-full bg-white/20 hover:bg-white/30">
               <Send className="h-5 w-5" />
             </Button>
-            <Button type="button" size="icon" variant="ghost" className="rounded-full" onClick={() => handleSendGift(liveGifts[0])}>
+            <Button type="button" size="icon" variant="ghost" className="rounded-full hover:bg-white/20" onClick={() => handleSendGift(liveGifts[0])}>
               <Heart className="h-6 w-6 text-red-500 fill-current" />
             </Button>
-            <Button type="button" size="icon" variant="ghost" className="rounded-full" onClick={() => setShowGifts(true)}>
-              <Gift className="h-6 w-6 text-yellow-500" />
+            <Button type="button" size="icon" variant="ghost" className="rounded-full hover:bg-white/20" onClick={() => setShowGifts(true)}>
+              <Gift className="h-6 w-6 text-yellow-400" />
             </Button>
           </form>
         )}

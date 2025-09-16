@@ -162,5 +162,22 @@ export const liveStreams: LiveStream[] = [
       { id: '2', user: users[2], text: 'Wow, amazing stuff!', isGift: false },
       { id: '3', user: users[1], text: 'sent a Rocket!', isGift: true, gift: liveGifts[2] },
     ]
+  },
+    {
+    id: '2',
+    user: users[1],
+    video: videos[1],
+    comments: [
+      { id: '1', user: users[0], text: 'Beautiful view!', isGift: false },
+      { id: '2', user: users[2], text: 'Where is this?', isGift: false },
+    ]
+  },
+  {
+    id: '3',
+    user: users[2],
+    video: videos[2],
+    comments: [
+      { id: '1', user: users[0], text: 'Yummy!', isGift: false },
+    ]
   }
 ];

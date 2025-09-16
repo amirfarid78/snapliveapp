@@ -25,9 +25,11 @@ export default function LivePage() {
   };
 
   return (
-    <div className="h-screen flex flex-col">
-      <LiveVideo video={liveStream.video} user={liveStream.user} />
-      <LiveChat comments={comments} onAddComment={addComment} streamer={liveStream.user} />
+    <div className="h-screen w-full relative">
+        <LiveVideo video={liveStream.video} user={liveStream.user} />
+        <div className="absolute inset-0 flex flex-col justify-end">
+            <LiveChat comments={comments} onAddComment={addComment} streamer={liveStream.user} />
+        </div>
     </div>
   );
 }

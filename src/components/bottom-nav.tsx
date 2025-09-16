@@ -8,7 +8,7 @@ import { QuikVidLogo } from '@/lib/icons';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Home' },
-  { href: '/live/1', icon: Compass, label: 'Discover' },
+  { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/upload', icon: PlusSquare, label: 'Upload', isUpload: true },
   { href: '/inbox', icon: MessageSquare, label: 'Inbox' },
   { href: '/profile', icon: User, label: 'Profile' },
