@@ -8,8 +8,9 @@ import { Button } from '@/components/ui/button';
 import type { Video, User } from '@/lib/data';
 import { useState, useEffect } from 'react';
 import { Badge } from '../ui/badge';
+import { cn } from '@/lib/utils';
 
-export default function LiveVideo({ video, user }: { video: Video, user: User }) {
+export default function LiveVideo({ video, user, isPK = false }: { video: Video, user: User, isPK?: boolean }) {
     const [viewerCount, setViewerCount] = useState(0);
 
     useEffect(() => {
@@ -22,7 +23,7 @@ export default function LiveVideo({ video, user }: { video: Video, user: User })
     };
 
   return (
-    <div className="absolute inset-0 bg-black">
+    <div className={cn("absolute inset-0 bg-black", isPK && 'relative h-full w-full')}>
       <Image
         src={video.videoThumbnail.imageUrl}
         alt={video.description}
@@ -49,7 +50,7 @@ export default function LiveVideo({ video, user }: { video: Video, user: User })
           <Button size="sm" className="ml-2 bg-primary h-8 rounded-full">Follow</Button>
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className={cn("flex items-center gap-2", isPK && 'hidden')}>
            <Badge variant="destructive" className="animate-pulse">LIVE</Badge>
           <div className="flex items-center gap-2 p-2 rounded-full bg-black/30 backdrop-blur-sm text-sm font-semibold">
             <Users className="h-4 w-4 text-white/80" />
