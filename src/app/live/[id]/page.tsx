@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import { liveStreams, type LiveComment } from '@/lib/data';
 import LiveVideo from '@/components/live/live-video';
 import LiveChat from '@/components/live/live-chat';
+import { useParams } from 'next/navigation';
 
-export default function LivePage({ params }: { params: { id: string } }) {
+export default function LivePage() {
+  const params = useParams<{ id: string }>();
   const liveStream = liveStreams.find((stream) => stream.id === params.id);
   const [comments, setComments] = useState<LiveComment[]>(liveStream?.comments || []);
 
