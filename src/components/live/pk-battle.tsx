@@ -17,23 +17,23 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
 
     return (
         <div className="h-full w-full flex flex-col bg-black">
-            <div className="absolute top-4 left-0 right-0 px-2 sm:px-4 z-10">
-                <div className="relative w-full h-6 rounded-full overflow-hidden flex items-center bg-black/50 border-2 border-white/30">
+            <div className="absolute top-4 left-0 right-0 px-4 z-10">
+                <div className="relative w-full h-5 rounded-full overflow-hidden flex items-center bg-black/30 backdrop-blur-sm border-2 border-white/20 shadow-lg">
                     <motion.div 
-                        className="bg-gradient-to-r from-red-500 to-red-400 h-full flex items-center justify-start pl-4"
+                        className="bg-gradient-to-r from-red-500 via-pink-500 to-rose-400 h-full flex items-center justify-start pl-3"
                         initial={{ width: '50%' }}
                         animate={{ width: `${score1}%` }}
-                        transition={{ duration: 0.5, ease: 'easeInOut' }}
+                        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
                     >
-                        <span className="text-white font-bold text-sm sm:text-base">{score1}%</span>
+                        <span className="text-white font-bold text-xs drop-shadow-md">{score1}%</span>
                     </motion.div>
                     <motion.div 
-                        className="bg-gradient-to-l from-blue-500 to-blue-400 h-full flex items-center justify-end pr-4"
+                        className="bg-gradient-to-l from-blue-500 via-cyan-500 to-teal-400 h-full flex items-center justify-end pr-3"
                         initial={{ width: '50%' }}
                         animate={{ width: `${score2}%` }}
-                        transition={{ duration: 0.5, ease: 'easeInOut' }}
+                        transition={{ type: 'spring', stiffness: 100, damping: 20 }}
                     >
-                         <span className="text-white font-bold text-sm sm:text-base">{score2}%</span>
+                         <span className="text-white font-bold text-xs drop-shadow-md">{score2}%</span>
                     </motion.div>
                 </div>
             </div>
@@ -48,7 +48,7 @@ export function PKBattle({ streamer1, video1, streamer2, video2 }: PKBattleProps
             <motion.div 
               initial={{ scale: 0, rotate: -45 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
                  <div className="text-4xl sm:text-5xl font-extrabold text-white bg-gradient-to-br from-primary to-accent p-3 sm:p-4 rounded-full border-4 border-white/50 shadow-2xl"
                     style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.5)'}}
